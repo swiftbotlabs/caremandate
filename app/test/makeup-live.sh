@@ -110,7 +110,7 @@ fi
 
 # HSK testnet + real HSP QA (same keys and routes as test/e2e-testnet.sh)
 [ "${CM_MAKEUP_GO:-}" = yes ] || { echo "$MODE needs CM_MAKEUP_GO=yes"; exit 2; }
-[ -z "${CM_MAKEUP_CONTROL:-}" ] || { echo "CM_MAKEUP_CONTROL is for --local only"; exit 2; }
+[ -z "${CM_MAKEUP_CONTROL:-}" ] || [ "$MODE" = --phase2 ] || { echo "CM_MAKEUP_CONTROL on testnet is for --phase2 only (after the slot)"; exit 2; }
 S_=${CM_SECRETS:?set CM_SECRETS}
 g() { local v; v=$(grep "^$2=" "$S_/$1" | cut -d= -f2-); case "$2" in *_PK|*_KEY) [[ $v == 0x* ]] || v=0x$v;; esac; printf %s "$v"; }
 export CM_NET=testnet HSP_POLL_MS=10000 CM_FX_FETCH=1 HSP_NETWORK=sepolia
@@ -134,5 +134,18 @@ else
   D=${2:?run dir}; [ -f "$D/phase1.json" ] || { echo "no phase1.json in $D"; exit 2; }
   MUMPK=$(g caremandate_makeup_mum.env MAKEUP_MUM_PK)
   node hsp-probe.mjs --dry 2>&1 | tail -1 | grep -q dry_stop || { echo "HSP not reachable"; exit 2; }
-  phase2 "$D" && echo "makeup PASS (testnet): $D"
+  if [ -z "${CM_MAKEUP_CONTROL:-}" ]; then phase2 "$D" && echo "makeup PASS (testnet): $D"; exit; fi
+  # Planted control on testnet: the make-up claim is posted AFTER its agreed slot. It must be held and nothing paid.
+  E=$(jq -r .slotEnd "$D/phase1.json"); NOWC=$(cast block latest -f timestamp --rpc-url $RPC)
+  [ "$NOWC" -gt "$E" ] || { echo "control runs only after the slot ends (chain time $NOWC, slot end $E)"; exit 2; }
+  WAIT=180
+  set +e; ( phase2 "$D" ); set -e
+  python3 - "$D" <<'PY'
+import json, sys
+o = json.load(open(f"{sys.argv[1]}/phase2.json"))
+ok = o.get("review") != "pay" and not o.get("settlementTx") and not o.get("markPaidTx") and o.get("paid") != "payment-safe"
+print(json.dumps({"control": "after-slot make-up", **o, "result": "held, nothing paid" if ok else "WRONG: paid or not held"}))
+sys.exit(0 if ok else 1)
+PY
+  echo "makeup CONTROL PASS (testnet): late make-up held, nothing paid: $D"
 fi
