@@ -100,7 +100,9 @@ separated by real time: phase 1 (fresh mandate, a visit, Mum's No, the agents ag
 carries the signed agreement; Mum's Yes; Mina's agent matches the claim to the agreement it signed, reads the note, pays through HSP, `markPaid`;
 the agency's agent checks the transfer and acknowledges it). Local rehearsal, no network: `bash app/test/makeup-live.sh --local` ->
 `makeup PASS (local)` (`evidence/makeup-local-20261127T105115Z/`). Planted control: the same claim posted after its slot is held, nothing is
-paid, and the script fails (`CM_MAKEUP_CONTROL=1`, `evidence/makeup-local-control-20261127T104722Z/`). Testnet run: the same script on HSK testnet with real HSP QA (phase 1 now, phase 2 inside the agreed slot); its result is added here when phase 2 has run.
+paid, and the script fails (`CM_MAKEUP_CONTROL=1`, `evidence/makeup-local-control-20261127T104722Z/`). Testnet run (contract 0x640943e855226de19fbe81370589d41c2ce2ee18): phase 1 on 27 Nov (Mum's No, make-up agreed for Sun 29 Nov
+09:00 KST); phase 2 on 29 Nov inside the slot: paid through HSP QA (settlement [0x912b6556…362d](https://sepolia.etherscan.io/tx/0x912b6556e1da1fab1abcd1cf4cb087f180c0367a80632de4885c1319f2c6362d)), markPaid [0xcd55c0a0…a29f](https://testnet-explorer.hskchain.net/tx/0xcd55c0a02f1d7f2bd93f7a4a5d1591333960f9498e5b556b573f368aa938a29f), acknowledged by the agency's
+agent (`evidence/makeup-20261127T1054Z/`).
 
 ## Requirements met
 | Requirement (hackathon page / organisers) | Where it is met |
