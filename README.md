@@ -1,5 +1,7 @@
 # CareMandate
 
+[![tests](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml/badge.svg)](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml) (contract: `forge test`, 15; app: `npm test`, 39)
+
 **Pay mum's carer only for the visits that happened.**
 
 > **Judge path (2 minutes).** Run `git clone https://github.com/swiftbotlabs/caremandate && cd caremandate/app && npm ci && npm test` (Node 20+, offline).
