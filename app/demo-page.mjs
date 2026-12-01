@@ -43,11 +43,12 @@ must(start && start.net === NET && start.hspMode === 'qa', `server.log start lin
 const V2 = !!setup.fx;
 const HSPNET = start.hspNetwork || 'sepolia';
 const SETTLE = {
-  sepolia: { label: 'Ethereum Sepolia', rpc: 'https://ethereum-sepolia-rpc.publicnode.com', token: '0x1c7d4b196cb0c7b01d743fbc6116a902379c7238', ex: 'https://sepolia.etherscan.io' },
+  sepolia: { label: 'Ethereum Sepolia', rpc: 'https://sepolia.gateway.tenderly.co', token: '0x1c7d4b196cb0c7b01d743fbc6116a902379c7238', ex: 'https://sepolia.etherscan.io' },
   'hashkey-testnet': { label: 'HSK Chain testnet', rpc: CHAINS.testnet.rpc, token: '0x8fe3cb719ee4410e236cd6b72ab1fcdc06ef53c6', ex: CHAINS.testnet.explorer },
 }[HSPNET];
 must(SETTLE, `known HSP network ${HSPNET}`);
-if (process.env.DEMO_SETTLE_RPC) SETTLE.rpc = process.env.DEMO_SETTLE_RPC;   // offline builder test only
+if (process.env.DEMO_SETTLE_RPC) SETTLE.rpc = process.env.DEMO_SETTLE_RPC;   // offline builder test, or another Sepolia RPC
+// 12-01: publicnode's Sepolia RPC returns null receipts for the 26 Nov run's txs (they exist: 1rpc.io + Blockscout show status 1), so a Tenderly public gateway is the default (1rpc.io also returns them, but intermittently null under load).
 const CONTRACT = setup.contract;
 must(ADDR.test(CONTRACT) && CONTRACT.toLowerCase() === start.contract.toLowerCase(), 'contract matches server start');
 const DEPLOY_TX = process.env.DEMO_DEPLOY_TX || '';
@@ -268,6 +269,23 @@ const shots = [
   ['mina-after.png', "Mina's page at the end: 4 paid, 1 not paid"],
   ['mina-review-held.png', "Mina's page: her agent held a visit after reading the note"],
 ].filter(([f]) => fs.existsSync(path.join(runDir, f)));
+// v8: the make-up this run could not reach (its slot came after the run) was run for real in a separate two-phase run
+// (evidence/makeup-20261127T1054Z: paid inside its slot) and as a planted after-slot control (evidence/makeup-20261129T0025Z: held).
+// Both are re-checked on chain here, so the record page and the write-up say the same thing.
+let MK = null;
+{
+  const E = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'evidence');
+  const paidDir = path.join(E, 'makeup-20261127T1054Z'), ctlDir = path.join(E, 'makeup-20261129T0025Z');
+  if (fs.existsSync(paidDir) && fs.existsSync(ctlDir)) {
+    const J = (d, f) => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
+    const p2 = J(paidDir, 'phase2.json'), c2 = J(ctlDir, 'phase2.json'), pset = J(paidDir, 'setup.json'), cset = J(ctlDir, 'setup.json');
+    must(p2.makeupMatched === true && p2.review === 'pay' && p2.acked === true && /^[0-9a-f-]{36}$/i.test(p2.flowId || ''), 'make-up run: matched, paid, acked');
+    must(c2.makeupMatched === false && c2.review === 'hold' && c2.paid === null && c2.settlementTx === null, 'control run: held, nothing paid');
+    const claim = (fs.readFileSync(path.join(ctlDir, 'agency-2.log'), 'utf8').match(/0x[0-9a-f]{64}/i) || [])[0];
+    await okTx(sep, p2.settlementTx, 'make-up HSP settlement'); await okTx(hsk.pub, p2.markPaidTx, 'make-up markPaid'); await okTx(hsk.pub, claim, 'control claim');
+    MK = { contract: pset.contract, settle: p2.settlementTx, mark: p2.markPaidTx, ctlContract: cset.contract, claim };
+  }
+}
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -313,7 +331,7 @@ ${A2A ? (() => {
 <p class="small">Mum said visit ${esc(String(A2A.lines[0].missedVisitId))} did not happen, so it is never paid. The agency's agent then offers a make-up visit to Mina's agent. Mina's agent answers under her rules: ${String(R0.startHour).padStart(2, "0")}:00 to ${R0.endHour}:00 Korea time, within ${R0.maxDaysAfter} days, ${R0.minMinutes} to ${R0.maxMinutes} minutes, never dearer than the missed visit, and inside her limit of ${m.weeklyMax} visits a week (read from the contract). Each offer is EIP-712 typed data signed with the agency's key from the mandate; each answer is signed with the key of Mina's agent from the mandate, and put on HSK Chain before the agency hears it (a transaction from Mina's agent whose input is the two digests). The contract is unchanged: the make-up visit's receipt, whose hash goes on chain when it is posted, carries both signed messages, and Mina's agent pays a visit that says it is a make-up only if it matches what it agreed.</p>
 <dl>${A2A.lines.map((x) => `<div><dt>Offer ${x.n}${x.n === 1 ? ' (the carer\'s free evening)' : ''}</dt><dd>${esc(slot(x))}, ${esc(won(x.proposal.amount))}<span class="h">${x.accept ? '<b class="ok">accepted</b>: fits every rule.' : `<b class="no">declined</b>: ${esc((x.text || []).map((r) => r.text).join(' '))}`}</span><span class="h">answer on chain ${txl(x.anchorTx)} · offer signed by the agency <code>${esc(hx(m.agency, 6))}</code>, answer by Mina's agent <code>${esc(hx(m.familyAgent, 6))}</code> (both re-checked when this page was built)</span></dd></div>`).join('')}
 ${A2A.mks.map((k) => `<div><dt>Visit ${k.visitId}: ${k.on.status === 'Paid' ? 'the agreed make-up' : 'a second visit claiming the same agreement'}</dt><dd>${k.on.status === 'Paid' ? `<b class="ok">paid</b> · Mum said yes, it matched the agreed slot and price · ${usd(k.usdc)} via HSP · ${txl(k.p.markPaidTx)}` : `<b class="no">held for Mina, nothing ordered from HSP</b><ul class="h">${(k.rv.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`}<span class="h">${esc(visitAt2(k.rc.visitTime))} · post ${txl(k.tx)}</span></dd></div>`).join('')}</dl>
-${A2A.mks.length ? '' : `<p class="small">The agreed slot is after this run ended, so the make-up visit itself is not in this record. The offline test <code>CM_SCENARIO=a2a bash app/test/e2e-offline-qa.sh</code> moves a local chain to the slot: the agreed make-up is paid, and a second visit claiming the same agreement outside its slot is held.</p>`}</section>`; })() : ''}
+${A2A.mks.length ? '' : MK ? `<p class="small">This run ended before the agreed slot, so the make-up is not among the visits below. It was paid for real in a separate two-phase run on HSK testnet (27 to 29 Nov, contract <code>${esc(hx(MK.contract))}</code>): inside the agreed slot the agency's agent posted the make-up with the signed agreement, Mum said yes, Mina's agent matched it to the agreement and paid it through HSP (settlement ${txl(MK.settle, SEP)}), recorded by markPaid ${txl(MK.mark)} and acknowledged by the agency's agent. A planted control (contract <code>${esc(hx(MK.ctlContract))}</code>): a make-up claim posted after its slot ${txl(MK.claim)}, confirmed by Mum, was held and nothing was paid. Both runs are in <code>evidence/</code> and re-checked on chain when this page was built.</p>` : `<p class="small">The agreed slot is after this run ended, so the make-up visit itself is not in this record. The offline test <code>CM_SCENARIO=a2a bash app/test/e2e-offline-qa.sh</code> moves a local chain to the slot: the agreed make-up is paid, and a second visit claiming the same agreement outside its slot is held.</p>`}</section>`; })() : ''}
 
 <h2 class="sec">Every visit</h2>
 ${visits.map(card).join('\n')}
