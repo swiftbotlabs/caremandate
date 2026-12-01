@@ -1,0 +1,5 @@
+{"at":"2026-11-29T00:25:36.889Z","agent":"agency","event":"start","net":"testnet","contract":"0x4fc56997486777ef2982479957491c2dfa927180","mandate":1,"payTo":"0x58232CF98671Bc0Bd0E7aaA7cd6adE9EdB2E64A6","token":"0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238","settleRpc":"https://ethereum-sepolia-rpc.publicnode.com","every":10000}
+{"at":"2026-11-29T00:25:37.539Z","agent":"agency","event":"check","rc":0,"head":36362640,"settledEvents":0,"issueEvents":0,"pending":0,"acks":0}
+{"at":"2026-11-29T00:25:53.895Z","agent":"agency","event":"a2a","missedVisitId":1,"n":1,"accept":false,"reasons":["outside_hours"],"slot":[1796034600,1796040000],"anchorTx":"0x45499eb4878ce5f37ae4b4ff3876a3e179a8e9d508bce5a82272568cda2a8aab"}
+{"at":"2026-11-29T00:25:59.374Z","agent":"agency","event":"a2a","missedVisitId":1,"n":2,"accept":true,"reasons":[],"slot":[1796083200,1796088600],"anchorTx":"0xd4e2fe41e7d474e35fe392390bd8523fa5985d8e5ca0692f564805f567575261"}
+{"at":"2026-11-29T00:25:59.374Z","agent":"agency","event":"check","rc":0,"head":36362645,"settledEvents":0,"issueEvents":0,"pending":0,"acks":0}
