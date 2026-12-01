@@ -40,6 +40,7 @@ chain, both pages say so, and it is never paid twice. The agency's agent checks 
 | `app/mainnet-visit.sh` | One visit cycle on HSK Chain mainnet against the deployed contract: the agency posts a visit with its note, Mum's tablet key signs yes (`app/mum-sign.mjs`, checked against the contract's `confirmDigest`), Mina's agent reads the note and pays through HSP, `markPaid`, then the agency's `ackPaid`; read back by `app/mainnet-visit-check.mjs`. `--fork` rehearses it on a local fork of mainnet with a local Sepolia stand-in (`evidence/fork-visit-20261126T042454Z/`: 4 txs, 341,508 gas, about 0.13-0.17 HSK). `--live` has guards: chain, gas price, roles, balances, once only, a spend cap. |
 | `app/test/fork-mainnet-rehearsal.sh` | The mainnet deploy rehearsed on a fork of HSK Chain mainnet (chain 177) at real scale, priced in USD from live gas and HSK prices. |
 | `app/hsp-probe.mjs` | One HSP payment, or `--dry` to stop before signing. |
+| `app/payments-ledger.py` | Rebuilds [PAYMENTS.md](PAYMENTS.md) from every token transfer the HSP payer ever made (Blockscout) and fails if any transfer is unmatched or any HSK `markPaid` record is not status 1. |
 | `app/demo-page.mjs` | Builds the read-only record page of a run (`demo/`): every value re-checked on HSK Chain and Sepolia first. |
 
 ## Run it
@@ -80,7 +81,7 @@ under the team name `Swift Bot Labs (CareMandate)`.
 |---|---|---|
 | CareMandate contract | **Real**, on HSK Chain testnet (run) and HSK Chain **mainnet** (`0x1173…11c3`, source verified) | tx links on the record page |
 | Mum's Yes/No | **Real** EIP-712 signature from the tablet page's own key, checked on chain (`confirmBySig`) | `confirmTx` per visit |
-| HSP payments | **Real** HSP QA orders and settlements, paid in Circle **test** USDC on Ethereum Sepolia (no real-money value) | HSP flow id + Sepolia tx per visit |
+| HSP payments | **Real** HSP QA orders and settlements, paid in Circle **test** USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + Sepolia tx per visit; all 22 of 22 in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
 | Agency's receipt check | **Real**: its agent reads the settlement transfer itself, then `ackPaid` on chain | `ackTx` per visit |
 | Mina's note review | **Real**: rules always; a hosted model (`openai/gpt-oss-20b`, free tier) can add a hold, never lift one | `review` lines in `server.log` |
 | People and visits | **Simulated**: Mina, Mum, Ji-woo and the agency are test personas; the visits are scripted by `app/test/e2e-testnet.sh` | the script |

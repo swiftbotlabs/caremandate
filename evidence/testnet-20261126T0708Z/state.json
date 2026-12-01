@@ -1,0 +1,342 @@
+{
+ "messages": [
+  {
+   "at": "2026-11-26T07:22:12.040Z",
+   "text": "Thursday's visit: confirmed by Mum; you checked the note, paid (45,000 won visit) via HSP: $0.03 test USDC on sepolia.",
+   "kind": "ok"
+  },
+  {
+   "at": "2026-11-26T07:19:05.855Z",
+   "text": "Thursday's visit: approved by you, paid (45,000 won visit) via HSP: $0.03 test USDC on sepolia.",
+   "kind": "ok"
+  },
+  {
+   "at": "2026-11-26T07:15:35.856Z",
+   "text": "Thursday's visit: confirmed by Mum, paid (45,000 won visit) via HSP: $0.03 test USDC on sepolia.",
+   "kind": "ok"
+  },
+  {
+   "at": "2026-11-26T07:12:35.897Z",
+   "text": "Thursday's visit: confirmed by Mum, paid (45,000 won visit) via HSP: $0.03 test USDC on sepolia.",
+   "kind": "ok"
+  },
+  {
+   "at": "2026-11-26T07:10:36.389Z",
+   "text": "Thursday's visit is the 4th this week. It waits for you: approve it on your page if you want it paid.",
+   "kind": "warn"
+  },
+  {
+   "at": "2026-11-26T07:10:29.198Z",
+   "text": "Thursday's visit: Mum said it happened, but I am holding the payment until you look: The note says \"walk\" was not done. The note says the carer arrived at 18:03, but the visit was booked for 14:13. The visit lasted 20 minutes; the plan is at least 60. Nothing has been paid. \"Pay anyway\" on your page pays it.",
+   "kind": "warn"
+  },
+  {
+   "at": "2026-11-26T07:10:08.589Z",
+   "text": "Thursday's missed visit: the agency's agent offered a make-up on Thu 3 Dec, 09:00 to 10:30 (Korea time, 45,000 won). It fits your rules, so I accepted. It is paid only if Mum confirms it.",
+   "kind": "ok"
+  },
+  {
+   "at": "2026-11-26T07:10:04.368Z",
+   "text": "Thursday's missed visit: the agency's agent offered a make-up on Fri 27 Nov, 19:30 to 21:00. I declined: Mina's hours for visits are 09:00 to 18:00 Korea time; the slot is Fri 27 Nov, 19:30 to 21:00. That week already has 4 visits booked; Mina's limit is 3 a week.",
+   "kind": "info"
+  },
+  {
+   "at": "2026-11-26T07:10:01.981Z",
+   "text": "Thursday's visit: Mum says it did not happen. Nothing paid.",
+   "kind": "warn"
+  }
+ ],
+ "receipts": {
+  "0x0ca7dd9d3d4ab5d84c633d088cb6d14a0a706be695fe34bc42dcea065f4ef074": {
+   "mandateId": 1,
+   "visitTime": 1795669804,
+   "amountWon": 45000,
+   "carer": "Ji-woo",
+   "tasks": "Tue visit: lunch, medicines, a short walk",
+   "agency": "0xA8A49A6Ca872D54a8FD5FB121139De9bff62a48D",
+   "note": "Arrived 14:12, left 15:45. Cooked rice porridge for lunch and she ate most of it. Gave her morning pills with water. 25-minute walk to the park; she was in good spirits."
+  },
+  "0xa223fe579212c47c5619659b8a09ff4bdbf6e7edf1279b19131ffc99d692d52d": {
+   "mandateId": 1,
+   "visitTime": 1795669864,
+   "amountWon": 45000,
+   "carer": "Ji-woo",
+   "tasks": "Thu visit: lunch, medicines, a short walk",
+   "agency": "0xA8A49A6Ca872D54a8FD5FB121139De9bff62a48D",
+   "note": "Arrived 14:09, left 15:41. Made soybean soup and rice for lunch. Medicines taken at 14:51 as on the chart. Short walk round the block, slow but steady."
+  },
+  "0x3b91f11cf2cfcfa0b4eaf0daea928be107a75d99cae5843910c32c14e9fa0e6c": {
+   "mandateId": 1,
+   "visitTime": 1795669924,
+   "amountWon": 45000,
+   "carer": "Ji-woo",
+   "tasks": "Fri visit: lunch, medicines, a short walk",
+   "agency": "0xA8A49A6Ca872D54a8FD5FB121139De9bff62a48D",
+   "note": "Arrived 14:12, left 15:52. Lunch: steamed fish and greens. Pills given after lunch. We walked to the bench by the river and back."
+  },
+  "0x126c8cc545533c33f44ef7f078dde053cc66ac5b8656152f14d0b92201c97b13": {
+   "mandateId": 1,
+   "visitTime": 1795669984,
+   "amountWon": 45000,
+   "carer": "Ji-woo",
+   "tasks": "Sat visit: lunch, medicines, a short walk",
+   "agency": "0xA8A49A6Ca872D54a8FD5FB121139De9bff62a48D",
+   "note": "Arrived 18:03, left 18:23. Made lunch. She was tired so no walk today. Pills given."
+  },
+  "0xf6e6b6e548f07f80498283ad38dac9c6d744458c4292ad0c8d04d7c3af9e6a87": {
+   "mandateId": 1,
+   "visitTime": 1795670044,
+   "amountWon": 45000,
+   "carer": "Ji-woo",
+   "tasks": "Sun visit: lunch, medicines, a short walk",
+   "agency": "0xA8A49A6Ca872D54a8FD5FB121139De9bff62a48D",
+   "note": "Arrived 14:12, left 15:44. Made soybean soup and rice for lunch. Medicines taken at 14:54 as on the chart. Short walk round the block, slow but steady."
+  }
+ },
+ "payments": {
+  "1": {
+   "mode": "qa",
+   "status": "payment-safe",
+   "startedAt": "2026-11-26T07:09:51.407Z",
+   "attempts": [],
+   "autoRetries": 0,
+   "usd": "0.03",
+   "maxRaw": "35120",
+   "flowId": "7b3e6410-c666-47ce-8e18-2b7c3f5266a2",
+   "paymentRequestId": "CARE-PR-20261126070953-0f1783",
+   "paidRaw": "30004",
+   "submitted": true,
+   "hspStatus": "payment-safe",
+   "txHash": "0xb3708c6c1d28ff5762180b9c1f25526a779cc9f13ab48869ef25f5b84c38647a",
+   "network": "sepolia",
+   "attributionVerified": true,
+   "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+   "chainId": 11155111,
+   "retryable": false,
+   "settledAt": "2026-11-26T07:12:30.676Z",
+   "markPaidTx": "0xac0c2cc647a4d508f5f06b3f532798ac12d672895ec911f9809972f13651d99b"
+  },
+  "3": {
+   "mode": "qa",
+   "status": "payment-safe",
+   "startedAt": "2026-11-26T07:10:14.783Z",
+   "attempts": [],
+   "autoRetries": 0,
+   "usd": "0.03",
+   "maxRaw": "35120",
+   "flowId": "1c5215c5-27a5-42d1-82dd-904ca2cd72e7",
+   "paymentRequestId": "CARE-PR-20261126071239-80a716",
+   "paidRaw": "30007",
+   "submitted": true,
+   "hspStatus": "payment-safe",
+   "txHash": "0x79bce524e0c8bf38804df18135e8834f8b2992e8f0ec528b3c42b0dc61e15172",
+   "network": "sepolia",
+   "attributionVerified": true,
+   "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+   "chainId": 11155111,
+   "retryable": false,
+   "settledAt": "2026-11-26T07:15:30.812Z",
+   "markPaidTx": "0xdfd6cc002be10ce9bac38014bb7f3336750d03126918ca9545ad03e88d830316"
+  },
+  "4": {
+   "mode": "qa",
+   "status": "payment-safe",
+   "startedAt": "2026-11-26T07:10:49.557Z",
+   "attempts": [],
+   "autoRetries": 0,
+   "usd": "0.03",
+   "maxRaw": "35120",
+   "flowId": "55892b71-6e3c-4ea4-96e0-c3d0cd1a25d7",
+   "paymentRequestId": "CARE-PR-20261126071908-f1c0f9",
+   "paidRaw": "30007",
+   "submitted": true,
+   "hspStatus": "payment-safe",
+   "txHash": "0x3a970e61e875c2d59e6811748be5a22c7a3a22599cddb7310e7b2904a900aea6",
+   "network": "sepolia",
+   "attributionVerified": true,
+   "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+   "chainId": 11155111,
+   "retryable": false,
+   "settledAt": "2026-11-26T07:22:08.054Z",
+   "markPaidTx": "0x982a716da533b4cdd91104ceb980b5c96bd88a39a8e8689a3aae3ea7d579ceed"
+  },
+  "5": {
+   "usd": "0.03",
+   "maxRaw": "35120",
+   "flowId": "96a46ca6-bbce-47dc-a75e-9f0437df92c6",
+   "paymentRequestId": "CARE-PR-20261126071538-4f6c77",
+   "paidRaw": "30004",
+   "submitted": true,
+   "hspStatus": "payment-safe",
+   "txHash": "0xf09195b67c1b49cba3381b5d6c03cf50610ce94fbda7d9815e8cc44bc6d157fc",
+   "mode": "qa",
+   "status": "payment-safe",
+   "network": "sepolia",
+   "attributionVerified": true,
+   "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+   "chainId": 11155111,
+   "retryable": false,
+   "settledAt": "2026-11-26T07:18:51.870Z",
+   "markPaidTx": "0x3f8d5caf884de9e5664a06b209f951a3cef2f1dd5f0b4dd6fb2a5af7d71cfbed"
+  }
+ },
+ "reviews": {
+  "1": {
+   "at": "2026-11-26T07:09:50.929Z",
+   "decision": "pay",
+   "source": "model+rules",
+   "reasons": [],
+   "rules": [],
+   "facts": {
+    "arrive": 852,
+    "leave": 945,
+    "visitStart": "14:10",
+    "minutes": 93
+   },
+   "model": {
+    "name": "openai/gpt-oss-20b",
+    "decision": "pay",
+    "reasons": [],
+    "ms": 472
+   }
+  },
+  "3": {
+   "at": "2026-11-26T07:10:14.192Z",
+   "decision": "pay",
+   "source": "model+rules",
+   "reasons": [],
+   "rules": [],
+   "facts": {
+    "arrive": 852,
+    "leave": 952,
+    "visitStart": "14:12",
+    "minutes": 100
+   },
+   "model": {
+    "name": "openai/gpt-oss-20b",
+    "decision": "pay",
+    "reasons": [],
+    "ms": 588
+   }
+  },
+  "4": {
+   "at": "2026-11-26T07:10:27.311Z",
+   "decision": "hold",
+   "source": "model+rules",
+   "reasons": [
+    "The note says \"walk\" was not done.",
+    "The note says the carer arrived at 18:03, but the visit was booked for 14:13.",
+    "The visit lasted 20 minutes; the plan is at least 60.",
+    "Model: Walk not completed",
+    "Model: Visit too short",
+    "Model: Agreed tasks missing"
+   ],
+   "rules": [
+    "missed_task",
+    "time_mismatch",
+    "short_visit"
+   ],
+   "facts": {
+    "arrive": 1083,
+    "leave": 1103,
+    "visitStart": "14:13",
+    "minutes": 20
+   },
+   "model": {
+    "name": "openai/gpt-oss-20b",
+    "decision": "hold",
+    "reasons": [
+     "Walk not completed",
+     "Visit too short",
+     "Agreed tasks missing"
+    ],
+    "ms": 1881
+   },
+   "released": {
+    "by": "mina",
+    "at": "2026-11-26T07:10:49.556Z"
+   }
+  }
+ },
+ "a2a": {
+  "decisions": [
+   {
+    "at": "2026-11-26T07:10:04.363Z",
+    "proposal": {
+     "mandateId": "1",
+     "missedVisitId": "2",
+     "slotStart": "1795775400",
+     "slotEnd": "1795780800",
+     "amount": "45000",
+     "carer": "Ji-woo",
+     "nonce": "1795677001104",
+     "expires": "1795698600"
+    },
+    "proposalSig": "0xdfcf537951956902fc24bea11cb0048c2f133cb377e72006ab287447b9d26aa61b92254806551973017efb7024a491eca953b1c5eef7d588331ca64b263a3a1d1c",
+    "proposalHash": "0xef5a34735bda14302dbdff3c3e303e546baace9f3abf9847c37eae17de272553",
+    "decision": {
+     "proposal": "0xef5a34735bda14302dbdff3c3e303e546baace9f3abf9847c37eae17de272553",
+     "accept": false,
+     "reasons": "outside_hours,week_full",
+     "decidedAt": "1795677000"
+    },
+    "decisionSig": "0xa93bd62ef4aa9b0ef0ba5c7f3c7949f6599c9fddd35fae191e6c65058ab8b7e014f40c31e2aeb4f863d1d087e3ed6217e179681fa4ae85a597055ee6ee56d66f1b",
+    "decisionHash": "0x052de929cffef1a2bb86cd7def3bd663bc4042921a5ebfed8a6b5bf3892dd791",
+    "accept": false,
+    "reasons": [
+     {
+      "code": "outside_hours",
+      "text": "Mina's hours for visits are 09:00 to 18:00 Korea time; the slot is Fri 27 Nov, 19:30 to 21:00."
+     },
+     {
+      "code": "week_full",
+      "text": "That week already has 4 visits booked; Mina's limit is 3 a week."
+     }
+    ],
+    "hints": {
+     "hours": [
+      9,
+      18
+     ],
+     "notBefore": 1796256000
+    },
+    "anchorTx": "0xc001562fb969a1d73967326e8e0002cbb111728142c61d3733951734224db464",
+    "rulesOff": false,
+    "missedVisitId": 2
+   },
+   {
+    "at": "2026-11-26T07:10:08.575Z",
+    "proposal": {
+     "mandateId": "1",
+     "missedVisitId": "2",
+     "slotStart": "1796256000",
+     "slotEnd": "1796261400",
+     "amount": "45000",
+     "carer": "Ji-woo",
+     "nonce": "1795677004683",
+     "expires": "1795698604"
+    },
+    "proposalSig": "0x035d48bdf3fee5d097e0f91d0cfe82329dcfa7ee0295e29ef331ee508a41b18f7590ac3e90f6271c74274ad5dc8663c7c42e41c73a0cff1c21d66dc78b8f26771b",
+    "proposalHash": "0xa2ba3e2c6716d9130de6ccacf58d3d03a91117c7c6f59f62c6451ebda6873c86",
+    "decision": {
+     "proposal": "0xa2ba3e2c6716d9130de6ccacf58d3d03a91117c7c6f59f62c6451ebda6873c86",
+     "accept": true,
+     "reasons": "",
+     "decidedAt": "1795677004"
+    },
+    "decisionSig": "0x25a54164d4d2024aead791443a91347cb192ed3401fe0c3293dc485bc421d3cd7c147ed21bd1c875778471a277fcf3f3c39fb887b5af7c1f7dc2e20bc445aa4d1b",
+    "decisionHash": "0x3b6344a25496b28bee747aafb76f06a04a52b884346ba94a87bc67bd92a8b1fa",
+    "accept": true,
+    "reasons": [],
+    "hints": {},
+    "anchorTx": "0x71d2defccd4292aa6bd4f7e7c0fb13751fe5cae2e6afeb807158dae77386a025",
+    "rulesOff": false,
+    "missedVisitId": 2
+   }
+  ],
+  "used": {},
+  "count": {
+   "2": 2
+  }
+ }
+}
