@@ -256,7 +256,7 @@ const card = (v) => {
     rows.push(['Payment', '<b class="no">none</b><span class="h">The contract marks the visit Rejected; it can never be paid.</span>']);
   }
   return `<article class="card visit" id="visit-${v.id}" data-visit="${v.id}" data-status="${esc(v.on.status)}" data-ref="${esc(v.on.paymentRef.toLowerCase())}">
-<div class="vh"><div><h3>Visit ${v.id}</h3><p class="small">${esc(visitAt2(v.rc.visitTime))} · ${esc(v.rc.carer)} · ${esc(won(v.rc.amountWon))}</p></div>${pill}</div>
+<div class="vh"><div><h3>Visit ${v.id}</h3><p class="small">Visit on ${esc(visitAt2(v.rc.visitTime))} (as the agency\'s agent recorded it) · ${esc(v.rc.carer)} · ${esc(won(v.rc.amountWon))}</p></div>${pill}</div>
 <dl>${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
 <p class="live small" aria-live="polite"></p></article>`;
 };

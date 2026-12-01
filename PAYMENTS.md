@@ -4,6 +4,13 @@ Each row is a real HSP Agentic Payment flow on HSP's QA environment. HSP QA sett
 
 Re-checked 01 Dec 2026 02:44 UTC: all 18 Sepolia settlements status 1; all 17 HSK-testnet `markPaid` records status 1 (row 18's mainnet record: [0x065bea11…](https://hsk.blockscout.com/tx/0x065bea11e5dcce33fa5cb042849484eada4966712939884f462f233fd7c5cbc4)). Visits Mum said No to (visit 2 of each run) and held visits are not here: they were never paid.
 
+## How the amounts are scaled (one table)
+| Where | Mandate price per visit | Paid in HSP QA test USDC | Scale | Why |
+|---|---|---|---|---|
+| HSK testnet runs (rows 1-17) | 45,000 won (~$33 at the run-day ECB rate) | $0.03 | 1:1000 | HSP QA test funds are small; the contract arithmetic is the same at a thousandth |
+| HSK mainnet contract (row 18) | 45,000 won mandate; this cycle posted a token 1,000-won visit | $0.74 | 1:1 (full scale, token-size visit) | contract and records on mainnet, money leg still HSP QA, so no real money moved |
+The contract refuses to record any payment above the visit's won price at the mandate rate + 5% (same bound in the signing firewall).
+
 | # | Run | Visit | HSP flow id | Sepolia settlement (status) | When (UTC) | Recorded on HSK |
 |---|---|---|---|---|---|---|
 | 1 | testnet-20261125T1246Z | visit 1 | `91545a99…` | [0x64bdbedc…](https://sepolia.etherscan.io/tx/0x64bdbedcd8ac24eb5458fb8d1d46986deac4ac761ef677fe3164520754b90fb2) (ok) | 25 Nov 12:47 | [0x511b975d…](https://testnet-explorer.hskchain.net/tx/0x511b975d8c203ac17511a3adbeb020fe380a1acfd82422c6b2e45a7aaf011075) |
