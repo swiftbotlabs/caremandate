@@ -73,6 +73,8 @@ test('firewall: every tampered field is refused before signing (positive control
     primaryType: (x) => { x.eip712.primaryType = 'Permit'; return x; },
     'validity window': (x) => { x.eip712.message.validBefore = String(NOW / 1000 + 86400); return x; },
     'x402 payload': (x) => { x.payment_payload.accepted.payTo = '0x000000000000000000000000000000000000dEaD'; return x; },
+    // found by the firewall self-audit (test/firewall-mutation-audit.mjs): the nonce rule had no test
+    nonce: (x) => { x.eip712.message.nonce = '0x1234'; return x; },
   };
   for (const [rule, edit] of Object.entries(cases)) assert.throws(() => firewall(prepFor(payer.address, edit), ok), Refused, rule);
   assert.throws(() => firewall(prepFor('0x000000000000000000000000000000000000c0de'), ok), /payer/);

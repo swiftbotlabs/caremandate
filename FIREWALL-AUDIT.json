@@ -1,0 +1,62 @@
+{
+ "at": "2026-12-01T02:45:18.586Z",
+ "rules": 11,
+ "survived": 0,
+ "results": [
+  {
+   "rule": "primaryType",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "chainId",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "token contract",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "payer",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "payee differs from the agency",
+   "caught": true,
+   "failingTests": 2
+  },
+  {
+   "rule": "per-payment cap",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "amount",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "over the mandate (won price at the mandate rate + 5%)",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "validity window",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "nonce",
+   "caught": true,
+   "failingTests": 1
+  },
+  {
+   "rule": "x402 payload differs from the typed data",
+   "caught": true,
+   "failingTests": 1
+  }
+ ]
+}
