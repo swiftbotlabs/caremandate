@@ -78,7 +78,10 @@ FROMB=0; [ -n "${CM_FORK_HSKTESTNET:-}" ] && FROMB=$(cast block-number --rpc-url
 SETTLE_RPC=$RPC SETTLE_TOKEN=$USDC SETTLE_CHAIN_ID=133 AGENCY_FROM_BLOCK=$FROMB AGENCY_WATCH_MS=2000 FAMILY_AGENT_URL=$([ "$SCEN" = a2a ] && echo http://127.0.0.1:8791) AGENCY_A2A_OUT=$OUTD/a2a-agency.jsonl node agency-watch.mjs > "$OUTD/agency-watch.log" 2>&1 & AW=$!; PIDS+=($AW)
 NOW=$(cast block latest -f timestamp --rpc-url $RPC)
 # each visit carries the carer's note (test/review-fixtures.mjs, re-timed to the visit); CM_ODD_VISIT=<n> gives visit n an odd note
-i=0; for c in "Tue visit" "Thu visit" "Fri visit" "Sat visit" "Sun visit"; do i=$((i+1)); T=$((NOW-7200+i*60)); K=$(node test/note.mjs key $i "${CM_ODD_VISIT:-0}"); node agency.mjs 1 $T 45000 "Ji-woo" "$c: lunch, medicines, a short walk" "$(node test/note.mjs $K $T)" >> "$OUTD/agency.log"; done
+# visits are booked at 11:00 Korea time on the latest day that is at least 2 h ago (in the 3-day confirm window), so the notes read as a
+# daytime visit whatever hour the script runs (a run at 01:00 KST once gave 22:45-00:25 notes, which the model rightly found odd)
+BASE=$(python3 -c "n=$NOW-7200; d=(n+9*3600)%86400; t=11*3600; print(n-d+t if d>=t else n-d+t-86400)")
+i=0; for c in "Tue visit" "Thu visit" "Fri visit" "Sat visit" "Sun visit"; do i=$((i+1)); T=$((BASE+i*60)); K=$(node test/note.mjs key $i "${CM_ODD_VISIT:-0}"); node agency.mjs 1 $T 45000 "Ji-woo" "$c: lunch, medicines, a short walk" "$(node test/note.mjs $K $T)" >> "$OUTD/agency.log"; done
 # cap trip: a visit priced over Mina's 45,000-won cap must be refused by the contract (exit 4)
 set +e; node agency.mjs 1 $((NOW-600)) 46000 "Ji-woo" "Mon visit, priced 46,000 won" > "$OUTD/captrip.json"; RC=$?; set -e
 [ $RC = 4 ] || { echo "cap trip: expected refusal rc 4, got $RC"; cat "$OUTD/captrip.json"; exit 1; }

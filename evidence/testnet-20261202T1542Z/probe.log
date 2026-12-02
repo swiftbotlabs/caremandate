@@ -1,0 +1,4 @@
+{"t":"0.0","merchant":"Swift Bot Labs (CareMandate)","payer":"0x97ec2B82563BAd972FDb279e8709cB84eDFA86bA","payTo":"0x58232CF98671Bc0Bd0E7aaA7cd6adE9EdB2E64A6","dry":true}
+{"t":"2.1","step":"create_order","flowId":"b4cb8fc4-9f68-47dc-a86e-17a3e24551fd","prId":"CARE-PR-20261202154245-3e7641"}
+{"t":"2.8","step":"firewall_ok","flowId":"b4cb8fc4-9f68-47dc-a86e-17a3e24551fd","raw":"10013","maxRaw":null,"network":"hashkey-testnet","token":"0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6"}
+{"t":"2.8","step":"dry_stop","value":"10013","to":"0x58232CF98671Bc0Bd0E7aaA7cd6adE9EdB2E64A6"}

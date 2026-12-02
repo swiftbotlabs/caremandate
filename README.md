@@ -75,7 +75,7 @@ HSP's QA environment is open to hackathon teams by IP allowlist. Its live `get_c
 bsc-testnet, base-sepolia and arbitrum-sepolia; on `hashkey-testnet` (chain 133) the EIP-3009 token is USDC `0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6`
 (`app/test/fixtures/live_chain_config_20261125.json`). `HSP_NETWORK=hashkey-testnet` settles on HSK Chain itself; that USDC has no public
 faucet (the HashKey team sent us some), so the payer must be funded with it first. On 2 Dec 2026 the full testnet run did exactly that:
-4 of 4 HSP payments settled on HSK Chain testnet, recorded and acknowledged there (`evidence/testnet-20261202T1521Z/`, PAYMENTS.md rows 23-26). `CM_FORK_HSKTESTNET=1 bash app/test/e2e-offline-qa.sh` runs the whole flow on a local fork of
+4 of 4 HSP payments settled on HSK Chain testnet, recorded and acknowledged there (`evidence/testnet-20261202T1521Z/`), and two more runs at 1:100 did the same (12 HSK-chain payments in PAYMENTS.md). `CM_FORK_HSKTESTNET=1 bash app/test/e2e-offline-qa.sh` runs the whole flow on a local fork of
 HSK testnet and settles through the real HSK-testnet USDC contract (`evidence/offline-ok-hskfork-20261126T042925Z/`). Otherwise payments settle in Circle test USDC on Ethereum Sepolia. Every payment is reported
 under the team name `Swift Bot Labs (CareMandate)`.
 
@@ -84,12 +84,12 @@ under the team name `Swift Bot Labs (CareMandate)`.
 |---|---|---|
 | CareMandate contract | **Real**, on HSK Chain testnet (run) and HSK Chain **mainnet** (`0x1173…11c3`, source verified) | tx links on the record page |
 | Mum's Yes/No | **Real** EIP-712 signature from the tablet page's own key, checked on chain (`confirmBySig`) | `confirmTx` per visit |
-| HSP payments | **Real** HSP QA orders and settlements, paid in **test** USDC: since 2 Dec on **HSK Chain testnet itself** (HSP's own USDC there), earlier in Circle test USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + settlement tx per visit; all 26 of 26 (4 on HSK Chain, 22 on Sepolia) in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
+| HSP payments | **Real** HSP QA orders and settlements, paid in **test** USDC: since 2 Dec on **HSK Chain testnet itself** (HSP's own USDC there), earlier in Circle test USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + settlement tx per visit; all 34 of 34 (12 on HSK Chain, 22 on Sepolia) in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
 | Agency's receipt check | **Real**: its agent reads the settlement transfer itself, then `ackPaid` on chain | `ackTx` per visit |
 | Mina's note review | **Real**: rules always; a hosted model (`openai/gpt-oss-20b`, free tier) can add a hold, never lift one; it gets the note with identifiers removed ([PRIVACY.md](PRIVACY.md)) | `review` lines in `server.log` |
 | People and visits | **Simulated**: Mina, Mum, Ji-woo and the agency are test personas; the visits are scripted by `app/test/e2e-testnet.sh` | the script |
-| Won amounts | Mandate at real scale on mainnet (45,000 won); testnet runs at 1:1000 scale; the mainnet visit was a token 1,000 won | `setup.json`, `visit.json` |
-| HSK-chain settlement | **Real, since 2 Dec**: HSP settles in its own USDC on HSK Chain testnet (`HSP_NETWORK=hashkey-testnet`); the full 5-visit run of 2 Dec paid 4 of 4 there, recorded and acknowledged on the same chain | `evidence/testnet-20261202T1521Z/`, PAYMENTS.md |
+| Won amounts | Mandate at real scale on mainnet (45,000 won); testnet runs at 1:1000 scale, the 2 Dec HSK-chain runs also at 1:100 ($0.33 a visit); the mainnet visit was a token 1,000 won. Full scale (~$34 a visit) is out of reach for test USDC on HSK testnet (no public faucet) | `setup.json`, `visit.json` |
+| HSK-chain settlement | **Real, since 2 Dec**: HSP settles in its own USDC on HSK Chain testnet (`HSP_NETWORK=hashkey-testnet`); three full 5-visit runs on 2 Dec paid 12 of 12 there, recorded and acknowledged on the same chain | `evidence/testnet-20261202T15*/`, PAYMENTS.md |
 
 ## The model catches what the rules miss
 Mina's agent reads each note with fixed rules first, then a hosted model (`openai/gpt-oss-20b`) that can add a hold but never lift one. On the
@@ -118,7 +118,7 @@ agent (`evidence/makeup-20261127T1054Z/`).
 
 ## Status
 <!-- STATUS:BEGIN -->
-- **HSP settling on HSK Chain itself** (2 Dec 2026, 15:21-15:27 UTC; contract `0xe60bd057017030cf84e2e1ed265e520dfc542705`): the same 5-visit run with `HSP_NETWORK=hashkey-testnet`; visits 1, 3, 4, 5 paid through HSP in HSP's USDC on HSK Chain testnet (`payment-safe`), each recorded by `markPaid` and acknowledged by the agency's agent on the same chain; Mum's No to visit 2 never paid; gate 54 of 54. Run files: `evidence/testnet-20261202T1521Z/`.
+- **HSP settling on HSK Chain itself** (2 Dec 2026): at 1:100 scale ($0.33 a visit), 15:53-15:58 UTC, contract `0x5e02488798202fb8be673f1ccdbe8d0fd77bfd4c`, gate 54 of 54 (`evidence/testnet-20261202T1553Z/`); and at 1:1000, 15:21-15:27 UTC, contract `0xe60bd057017030cf84e2e1ed265e520dfc542705`: the same 5-visit run with `HSP_NETWORK=hashkey-testnet`; visits 1, 3, 4, 5 paid through HSP in HSP's USDC on HSK Chain testnet (`payment-safe`), each recorded by `markPaid` and acknowledged by the agency's agent on the same chain; Mum's No to visit 2 never paid; gate 54 of 54. Run files: `evidence/testnet-20261202T1521Z/`.
 - Full run on **HSK Chain testnet with real HSP QA payments settling in Circle test USDC on Ethereum Sepolia** (26 Nov 2026, 07:34-07:47 UTC (16:34-16:47 KST); contract `0xc9208fd8a7bc9601dc5f73d487c4f1468da6accf`):
   5 visits; Mum said Yes to 4 and No to 1; visits 1, 3, 4, 5 paid through HSP (each `payment-safe`, 0.12 test USDC in total, the
   settlement tx and the amount recorded by `markPaid` on HSK Chain); each payment acknowledged on chain by the agency's own agent after it

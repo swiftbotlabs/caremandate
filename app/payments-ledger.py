@@ -103,8 +103,8 @@ def main():
     now = time.strftime('%d %b %Y %H:%M UTC', time.gmtime())
     L = []
     L.append(f'# Every HSP payment CareMandate has made: {len(vs)} of {len(vs)} settled and recorded\n')
-    L.append(f'**{nh} of them settled on HSK Chain itself.** On 2 Dec 2026 (15:21-15:27 UTC) the full 5-visit run went through HSP with '
-             '`HSP_NETWORK=hashkey-testnet`: HSP\'s gateway settled each visit in HSP\'s own USDC on HSK Chain testnet '
+    L.append(f'**{nh} of them settled on HSK Chain itself.** On 2 Dec 2026 three full 5-visit runs went through HSP with '
+             '`HSP_NETWORK=hashkey-testnet` (15:21 UTC at 1:1000; 15:42 and 15:53 UTC at 1:100, $0.33 a visit): HSP\'s gateway settled each paid visit in HSP\'s own USDC on HSK Chain testnet '
              f'(`{USDC["hashkey-testnet"][:6]}…{USDC["hashkey-testnet"][-4:]}`, chain 133), in the same chain as its `markPaid` record. '
              f'The other {ns} settled on Ethereum Sepolia, the organisers\' announced test route (below).\n')
     L.append('**Why Ethereum Sepolia.** The organisers\' own payment-testing route for HSP is Circle test USDC on Ethereum Sepolia; HSK Chain '
@@ -133,6 +133,7 @@ def main():
     L.append('## How the amounts are scaled (one table)')
     L.append('| Where | Mandate price per visit | Paid in HSP QA test USDC | Scale | Why |\n|---|---|---|---|---|')
     L.append('| HSK testnet runs | 45,000 won (~$33 at the run-day ECB rate) | $0.03 | 1:1000 | test funds are small; the contract arithmetic is the same at a thousandth |')
+    L.append('| HSK testnet runs of 2 Dec 15:42 and 15:53 UTC (settled on HSK Chain) | 45,000 won | $0.33 | 1:100 | 10x the earlier runs; HSK-testnet USDC has no public faucet, so full scale (~$34 a visit) is out of reach for test funds |')
     L.append('| HSK mainnet contract (last row) | 45,000 won mandate; this cycle posted a token 1,000-won visit | $0.74 | 1:1 (full scale, token-size visit) | contract and records on mainnet, money leg on the organisers\' test route, so no real money moved |')
     L.append('The contract refuses to record any payment above the visit\'s won price at the mandate rate + 5% (same bound in the signing firewall).\n')
     L.append('## The visit payments\n')
@@ -144,6 +145,11 @@ def main():
     L.append('\nRun testnet-20261126T0708Z: all 4 payments are real and recorded, but that run\'s end-to-end gate failed 2 of 54 checks on how '
              'visit 5\'s note review was matched in the log (the review is in its server.log at 07:10:49 UTC, before the payment was queued); '
              'the race behind it was fixed in e87b193 and the next run, testnet-20261126T0733Z, passed. It is listed because it paid.\n')
+    L.append('Run testnet-20261202T1542Z (1:100 scale, on HSK Chain): all 4 payments are real and recorded, but its gate failed 1 of 55: the '
+             'note-reading model held visit 3 (Mina released it). Cause: the script booked visits 2 h before a run that started at 00:42 KST, '
+             'so the notes crossed midnight ("Arrived 22:45, left 00:25") and the model misread the duration (live probe: the same normal notes '
+             'at 22:45 KST, 5 of 12 paid; at 11:03 KST, 12 of 12). The script now books visits at 11:00 KST; the rerun, testnet-20261202T1553Z, passed 54 of 54 (one check fewer only because one visit, not two, was held for Mina). '
+             'Listed because it paid.\n')
     L.append('## Transfers from the same payer that were not visit payments\n')
     L.append('| Settlement | Amount | When (UTC) | What it was |\n|---|---|---|---|')
     for t, why in sorted(other, key=lambda x: x[0]['timestamp']):

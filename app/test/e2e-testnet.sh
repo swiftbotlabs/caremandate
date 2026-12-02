@@ -64,7 +64,10 @@ curl -sf -o /dev/null http://127.0.0.1:8791/api/config || { echo "SERVER DID NOT
 SETTLE_RPC=$SRPC SETTLE_TOKEN=$STOK AGENCY_FROM_BLOCK=$FROMBLK AGENCY_WATCH_MS=10000 AGENCY_MAX_FAILS=30 FAMILY_AGENT_URL=http://127.0.0.1:8791 AGENCY_A2A_OUT=$OUTD/a2a-agency.jsonl node agency-watch.mjs > $OUTD/agency-watch.log 2>&1 & AW=$!
 trap 'kill $SV $AW 2>/dev/null || true' EXIT
 NOW=$(cast block latest -f timestamp --rpc-url $HSKRPC)
-i=0; for c in "Tue visit" "Thu visit" "Fri visit" "Sat visit" "Sun visit"; do i=$((i+1)); T=$((NOW-7200+i*60)); K=$(node test/note.mjs key $i "$CM_ODD_VISIT"); node agency.mjs 1 $T 45000 "Ji-woo" "$c: lunch, medicines, a short walk" "$(node test/note.mjs $K $T)" | tee -a $OUTD/agency.log; done
+# visits are booked at 11:00 Korea time on the latest day that is at least 2 h ago (in the 3-day confirm window), so the notes read as a
+# daytime visit whatever hour the script runs (a run at 01:00 KST once gave 22:45-00:25 notes, which the model rightly found odd)
+BASE=$(python3 -c "n=$NOW-7200; d=(n+9*3600)%86400; t=11*3600; print(n-d+t if d>=t else n-d+t-86400)")
+i=0; for c in "Tue visit" "Thu visit" "Fri visit" "Sat visit" "Sun visit"; do i=$((i+1)); T=$((BASE+i*60)); K=$(node test/note.mjs key $i "$CM_ODD_VISIT"); node agency.mjs 1 $T 45000 "Ji-woo" "$c: lunch, medicines, a short walk" "$(node test/note.mjs $K $T)" | tee -a $OUTD/agency.log; done
 set +e; node agency.mjs 1 $((NOW-600)) 46000 "Ji-woo" "Mon visit, priced 46,000 won" > $OUTD/captrip.json; RC=$?; set -e
 cat $OUTD/captrip.json; [ $RC = 4 ] || { echo "cap trip: expected refusal rc 4, got $RC"; exit 1; }
 MUMPK=$MUMPK node test/mum-clicks.cjs 2>&1 | tee $OUTD/result.log || true   # the gate below decides

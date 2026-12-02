@@ -1,22 +1,22 @@
-# Every HSP payment CareMandate has made: 26 of 26 settled and recorded
+# Every HSP payment CareMandate has made: 34 of 34 settled and recorded
 
-**4 of them settled on HSK Chain itself.** On 2 Dec 2026 (15:21-15:27 UTC) the full 5-visit run went through HSP with `HSP_NETWORK=hashkey-testnet`: HSP's gateway settled each visit in HSP's own USDC on HSK Chain testnet (`0x8FE3…53c6`, chain 133), in the same chain as its `markPaid` record. The other 22 settled on Ethereum Sepolia, the organisers' announced test route (below).
+**12 of them settled on HSK Chain itself.** On 2 Dec 2026 three full 5-visit runs went through HSP with `HSP_NETWORK=hashkey-testnet` (15:21 UTC at 1:1000; 15:42 and 15:53 UTC at 1:100, $0.33 a visit): HSP's gateway settled each paid visit in HSP's own USDC on HSK Chain testnet (`0x8FE3…53c6`, chain 133), in the same chain as its `markPaid` record. The other 22 settled on Ethereum Sepolia, the organisers' announced test route (below).
 
 **Why Ethereum Sepolia.** The organisers' own payment-testing route for HSP is Circle test USDC on Ethereum Sepolia; HSK Chain testnet is for gas. Their announcement in the HashKey hackathon group (1 Dec 2026, 06:24 UTC): *"Claim USDC for Payment Testing: Use Circle's official USDC on Ethereum Sepolia Testnet (faucet.circle.com)"*, with HSK testnet gas from faucet.hsk.xyz (same guide as their 22 Nov faucet post). So the Sepolia money legs below settle where the organisers say HSP payments are tested. Every visit, on either network, is recorded on HSK Chain (`markPaid`, keyed by the HSP flow id) and acknowledged there by the agency's agent after it checks the transfer itself. No real money moved.
 
 **HSK Chain testnet USDC.** That token has no public faucet; the HashKey team sent us test USDC on HSK Chain testnet (1 Dec), and from 2 Dec our payer settles there too. Same HSP flow, same signing firewall, one setting.
 
-**How this list is made.** `python3 app/payments-ledger.py` reads every token transfer our HSP payer [`0x97ec…86bA`] has ever made on both networks ([Sepolia](https://eth-sepolia.blockscout.com/address/0x97ec2B82563BAd972FDb279e8709cB84eDFA86bA), [HSK testnet](https://testnet-explorer.hskchain.net/address/0x97ec2B82563BAd972FDb279e8709cB84eDFA86bA)), straight from the chain, and matches each one to a visit in `evidence/` or to a named non-visit item. It fails if any transfer is unmatched, any visit settlement is missing, or any HSK record is not status 1. Last run: 02 Dec 2026 15:30 UTC.
+**How this list is made.** `python3 app/payments-ledger.py` reads every token transfer our HSP payer [`0x97ec…86bA`] has ever made on both networks ([Sepolia](https://eth-sepolia.blockscout.com/address/0x97ec2B82563BAd972FDb279e8709cB84eDFA86bA), [HSK testnet](https://testnet-explorer.hskchain.net/address/0x97ec2B82563BAd972FDb279e8709cB84eDFA86bA)), straight from the chain, and matches each one to a visit in `evidence/` or to a named non-visit item. It fails if any transfer is unmatched, any visit settlement is missing, or any HSK record is not status 1. Last run: 02 Dec 2026 15:58 UTC.
 
 | Check | Result |
 |---|---|
-| USDC transfers out of the payer, ever | 31 |
-| ...that paid a CareMandate visit, to the agency's pay-to | **26** (4 settled on HSK Chain testnet, 22 on Ethereum Sepolia), each recorded by `markPaid` on HSK Chain (status 1: 26 of 26) |
+| USDC transfers out of the payer, ever | 39 |
+| ...that paid a CareMandate visit, to the agency's pay-to | **34** (12 settled on HSK Chain testnet, 22 on Ethereum Sepolia), each recorded by `markPaid` on HSK Chain (status 1: 34 of 34) |
 | ...not a visit payment (listed below) | 5 |
 | Unmatched | 0 |
 | HSP orders our server created and signed that did not settle | 0 (dry-run probes create an order and stop before signing, by design) |
 | Money in, Ethereum Sepolia: Circle test USDC from the faucet | $20.00; out $1.370211; left $18.629789 |
-| Money in, HSK Chain testnet: test USDC the HashKey team sent us, moved to this payer | $2.00; out $0.120077; left $1.879923 |
+| Money in, HSK Chain testnet: test USDC the HashKey team sent us, moved to this payer | $5.00; out $2.760858; left $2.239142 |
 
 Visits Mum said No to (visit 2 of each run) and visits held for Mina are not here: they were never paid.
 
@@ -24,6 +24,7 @@ Visits Mum said No to (visit 2 of each run) and visits held for Mina are not her
 | Where | Mandate price per visit | Paid in HSP QA test USDC | Scale | Why |
 |---|---|---|---|---|
 | HSK testnet runs | 45,000 won (~$33 at the run-day ECB rate) | $0.03 | 1:1000 | test funds are small; the contract arithmetic is the same at a thousandth |
+| HSK testnet runs of 2 Dec 15:42 and 15:53 UTC (settled on HSK Chain) | 45,000 won | $0.33 | 1:100 | 10x the earlier runs; HSK-testnet USDC has no public faucet, so full scale (~$34 a visit) is out of reach for test funds |
 | HSK mainnet contract (last row) | 45,000 won mandate; this cycle posted a token 1,000-won visit | $0.74 | 1:1 (full scale, token-size visit) | contract and records on mainnet, money leg on the organisers' test route, so no real money moved |
 The contract refuses to record any payment above the visit's won price at the mandate rate + 5% (same bound in the signing firewall).
 
@@ -57,8 +58,18 @@ The contract refuses to record any payment above the visit's won price at the ma
 | 24 | testnet-20261202T1521Z | visit 3 | `8354f130…` | [0x0d8d6186…](https://testnet-explorer.hskchain.net/tx/0x0d8d618683130d0ad2df35369b6c14bd5b8944d0d99d9029072aa2d7754ba9bf) $0.0300 **HSK Chain testnet** | 02 Dec 15:24 | [0x3158aa0b…](https://testnet-explorer.hskchain.net/tx/0x3158aa0b34034bc506d76fdf9498ccb9cb8f8efd9a7a13fb3629dba786b86829) |
 | 25 | testnet-20261202T1521Z | visit 5 | `48f71079…` | [0x7e32a3ed…](https://testnet-explorer.hskchain.net/tx/0x7e32a3ed160d23d8e3f8654527e900594faba599bc4d55ba87f206b52c063034) $0.0300 **HSK Chain testnet** | 02 Dec 15:25 | [0x6fe34264…](https://testnet-explorer.hskchain.net/tx/0x6fe3426494be5531f85429359ec1d32ec389d6ab1bd498a28d484cb50675380d) |
 | 26 | testnet-20261202T1521Z | visit 4 | `7aaec010…` | [0x1498533f…](https://testnet-explorer.hskchain.net/tx/0x1498533f8118d1559839e2e491ac1c55211ca8a7863bdceff2f45194bebe08da) $0.0300 **HSK Chain testnet** | 02 Dec 15:26 | [0x08b0ab11…](https://testnet-explorer.hskchain.net/tx/0x08b0ab112ccf0e8e6b208888660fda96fbcdd72a50606a69f9b5ee7e0b0b272e) |
+| 27 | testnet-20261202T1542Z | visit 1 | `ec5164e5…` | [0x3a11a7a0…](https://testnet-explorer.hskchain.net/tx/0x3a11a7a0c090d4145bb42186be54c7688cd81fbd70e3044d6bb5fcc48ed04c71) $0.3301 **HSK Chain testnet** | 02 Dec 15:43 | [0x8873329a…](https://testnet-explorer.hskchain.net/tx/0x8873329a4415cf02b8df5ac17d691d8cc2b8fc54c98b9fd665d68d84ecdc8b26) |
+| 28 | testnet-20261202T1542Z | visit 4 | `5c43e124…` | [0x78e71df0…](https://testnet-explorer.hskchain.net/tx/0x78e71df05590a3dbeb7c559ebaf08e3ff043a2adbd6af2e7f348a46947a5622b) $0.3301 **HSK Chain testnet** | 02 Dec 15:44 | [0xe8cc0c23…](https://testnet-explorer.hskchain.net/tx/0xe8cc0c2351681303919c9bcbbbb24b59dfdac18d7f312161e662fcf47a6c5aa2) |
+| 29 | testnet-20261202T1542Z | visit 5 | `35bf2bf3…` | [0x1826dad2…](https://testnet-explorer.hskchain.net/tx/0x1826dad282e22072b292b79ba50d66b4544a85bb193a590ab307549f569c5e22) $0.3301 **HSK Chain testnet** | 02 Dec 15:45 | [0xfa796efb…](https://testnet-explorer.hskchain.net/tx/0xfa796efbd78afa32ef27efe99a2e906c9a323754c20a60ed7c36ee7ac4a857b8) |
+| 30 | testnet-20261202T1542Z | visit 3 | `0ee412ef…` | [0xd764678f…](https://testnet-explorer.hskchain.net/tx/0xd764678fb62140d3cf928c088cf0c52468bb02521a7ef3d0d365b2d3dce79a2a) $0.3301 **HSK Chain testnet** | 02 Dec 15:46 | [0x7a63e702…](https://testnet-explorer.hskchain.net/tx/0x7a63e702ee722c7a9f1717736306de4a159b32c02cf1d5d5e9ff733c756b6e5f) |
+| 31 | testnet-20261202T1553Z | visit 1 | `7607a404…` | [0x9dd67627…](https://testnet-explorer.hskchain.net/tx/0x9dd67627c825be0ec3990f1523de28073132f04eb60514e4535d80af6bdddc1a) $0.3301 **HSK Chain testnet** | 02 Dec 15:54 | [0xd21cfbd8…](https://testnet-explorer.hskchain.net/tx/0xd21cfbd8eedb2718d4ed772e7c7f80436015d5a047e03130c6323b02e6e7c00c) |
+| 32 | testnet-20261202T1553Z | visit 3 | `54867520…` | [0x5fcafe8f…](https://testnet-explorer.hskchain.net/tx/0x5fcafe8f667613d0e8148986d9f46fa31e71d7bee463ff3f19363c3b4e0946f8) $0.3301 **HSK Chain testnet** | 02 Dec 15:55 | [0xc8bb4a03…](https://testnet-explorer.hskchain.net/tx/0xc8bb4a036caf4018097dd526cacdb946aeb0f6fd03f6510c22dfbe818f3194a4) |
+| 33 | testnet-20261202T1553Z | visit 4 | `4de35875…` | [0x9326c716…](https://testnet-explorer.hskchain.net/tx/0x9326c7167e879be6c8898b6b128502c462f5b4a419cee1bf6fc7fea115e6dc44) $0.3301 **HSK Chain testnet** | 02 Dec 15:56 | [0xd60d51f8…](https://testnet-explorer.hskchain.net/tx/0xd60d51f89f185a28f505f4b22803743693541ad123ce627bd7825226d1fa288e) |
+| 34 | testnet-20261202T1553Z | visit 5 | `1755dfcd…` | [0x17e7bcff…](https://testnet-explorer.hskchain.net/tx/0x17e7bcff4f280292192558c3784cd4d7386336e687c66de645df82e4b0419dd9) $0.3301 **HSK Chain testnet** | 02 Dec 15:57 | [0x4298f321…](https://testnet-explorer.hskchain.net/tx/0x4298f321d84ee4d4e7894498da8a0deb37be3e789678f83882463e2226984594) |
 
 Run testnet-20261126T0708Z: all 4 payments are real and recorded, but that run's end-to-end gate failed 2 of 54 checks on how visit 5's note review was matched in the log (the review is in its server.log at 07:10:49 UTC, before the payment was queued); the race behind it was fixed in e87b193 and the next run, testnet-20261126T0733Z, passed. It is listed because it paid.
+
+Run testnet-20261202T1542Z (1:100 scale, on HSK Chain): all 4 payments are real and recorded, but its gate failed 1 of 55: the note-reading model held visit 3 (Mina released it). Cause: the script booked visits 2 h before a run that started at 00:42 KST, so the notes crossed midnight ("Arrived 22:45, left 00:25") and the model misread the duration (live probe: the same normal notes at 22:45 KST, 5 of 12 paid; at 11:03 KST, 12 of 12). The script now books visits at 11:00 KST; the rerun, testnet-20261202T1553Z, passed 54 of 54 (one check fewer only because one visit, not two, was held for Mina). Listed because it paid.
 
 ## Transfers from the same payer that were not visit payments
 
