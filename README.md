@@ -1,11 +1,11 @@
 # CareMandate
 
-[![tests](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml/badge.svg)](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml) (contract: `forge test`, 15; app: `npm test`, 39)
+[![tests](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml/badge.svg)](https://github.com/swiftbotlabs/caremandate/actions/workflows/ci.yml) (contract: `forge test`, 15; app: `npm test`, 41)
 
 **Pay mum's carer only for the visits that happened.**
 
 > **Judge path (2 minutes).** Run `git clone https://github.com/swiftbotlabs/caremandate && cd caremandate/app && npm ci && npm test` (Node 20+, offline).
-> Expect `# pass 39` and `# fail 0`: the HSP signing firewall on real HSP QA replies, the won-to-USDC limits, Mina's agent holding an odd visit note, and the agent-to-agent make-up rules (an offer outside Mina's rules is refused).
+> Expect `# pass 41` and `# fail 0`: the HSP signing firewall on real HSP QA replies, the won-to-USDC limits, Mina's agent holding an odd visit note, and the agent-to-agent make-up rules (an offer outside Mina's rules is refused).
 > Then open the record of the real run, re-checked on chain, with a "Check on HSK Chain now" button: https://apps.swiftbotlab.workers.dev/caremandate/
 
 Mina works in Seoul. Her mother lives in Busan, and a carer comes three times a week. Mina pays per visit, but from 300 km away she
@@ -86,10 +86,10 @@ under the team name `Swift Bot Labs (CareMandate)`.
 | Mum's Yes/No | **Real** EIP-712 signature from the tablet page's own key, checked on chain (`confirmBySig`) | `confirmTx` per visit |
 | HSP payments | **Real** HSP QA orders and settlements, paid in **test** USDC: since 2 Dec on **HSK Chain testnet itself** (HSP's own USDC there), earlier in Circle test USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + settlement tx per visit; all 26 of 26 (4 on HSK Chain, 22 on Sepolia) in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
 | Agency's receipt check | **Real**: its agent reads the settlement transfer itself, then `ackPaid` on chain | `ackTx` per visit |
-| Mina's note review | **Real**: rules always; a hosted model (`openai/gpt-oss-20b`, free tier) can add a hold, never lift one | `review` lines in `server.log` |
+| Mina's note review | **Real**: rules always; a hosted model (`openai/gpt-oss-20b`, free tier) can add a hold, never lift one; it gets the note with identifiers removed ([PRIVACY.md](PRIVACY.md)) | `review` lines in `server.log` |
 | People and visits | **Simulated**: Mina, Mum, Ji-woo and the agency are test personas; the visits are scripted by `app/test/e2e-testnet.sh` | the script |
 | Won amounts | Mandate at real scale on mainnet (45,000 won); testnet runs at 1:1000 scale; the mainnet visit was a token 1,000 won | `setup.json`, `visit.json` |
-| HSK-testnet settlement | **Not yet**: works on a local fork of HSK testnet through the real USDC contract; waits on HSK-testnet USDC | `evidence/offline-ok-hskfork-*` |
+| HSK-chain settlement | **Real, since 2 Dec**: HSP settles in its own USDC on HSK Chain testnet (`HSP_NETWORK=hashkey-testnet`); the full 5-visit run of 2 Dec paid 4 of 4 there, recorded and acknowledged on the same chain | `evidence/testnet-20261202T1521Z/`, PAYMENTS.md |
 
 ## The model catches what the rules miss
 Mina's agent reads each note with fixed rules first, then a hosted model (`openai/gpt-oss-20b`) that can add a hold but never lift one. On the
@@ -118,6 +118,7 @@ agent (`evidence/makeup-20261127T1054Z/`).
 
 ## Status
 <!-- STATUS:BEGIN -->
+- **HSP settling on HSK Chain itself** (2 Dec 2026, 15:21-15:27 UTC; contract `0xe60bd057017030cf84e2e1ed265e520dfc542705`): the same 5-visit run with `HSP_NETWORK=hashkey-testnet`; visits 1, 3, 4, 5 paid through HSP in HSP's USDC on HSK Chain testnet (`payment-safe`), each recorded by `markPaid` and acknowledged by the agency's agent on the same chain; Mum's No to visit 2 never paid; gate 54 of 54. Run files: `evidence/testnet-20261202T1521Z/`.
 - Full run on **HSK Chain testnet with real HSP QA payments settling in Circle test USDC on Ethereum Sepolia** (26 Nov 2026, 07:34-07:47 UTC (16:34-16:47 KST); contract `0xc9208fd8a7bc9601dc5f73d487c4f1468da6accf`):
   5 visits; Mum said Yes to 4 and No to 1; visits 1, 3, 4, 5 paid through HSP (each `payment-safe`, 0.12 test USDC in total, the
   settlement tx and the amount recorded by `markPaid` on HSK Chain); each payment acknowledged on chain by the agency's own agent after it
@@ -132,6 +133,9 @@ agent (`evidence/makeup-20261127T1054Z/`).
 
 **Visit by visit (26 Nov 07:34 UTC run):** 1 paid · 2 Mum said No, never paid (the two agents agreed a make-up for Thu 3 Dec 09:00 KST) · 3 paid · 4 Mum said Yes but Mina's agent held it for its note (wrong time, 20 minutes, no walk), paid only after Mina pressed Pay anyway · 5 the week's 4th visit, held by the contract (limit 3 a week) until Mina approved, then paid. So 4 paid + 1 not paid = 5. Separately, a 46,000-won visit was refused by the contract (over the 45,000-won cap) and never became a visit.
 The mainnet visit cycle settled through HSP QA in **test USDC on Ethereum Sepolia**: no real money moved; mainnet holds the real-scale mandate and the visit records.
+
+## Privacy
+Notes stay off chain (only a hash goes on chain); the copy a model reads has phone numbers, ID numbers, e-mails and account numbers removed; the model is optional (rules only without a key) and can be a local one. Details and the tests: [PRIVACY.md](PRIVACY.md).
 
 ## License
 MIT (see LICENSE). `lib/forge-std` is Foundry's standard library under its own license.

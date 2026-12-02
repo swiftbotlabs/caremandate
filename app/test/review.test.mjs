@@ -1,7 +1,7 @@
 // The family agent's visit-note review (lib/review.mjs): offline, the model replaced by a stub fetch.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewVisit, ruleCheck, noteTimes } from '../lib/review.mjs';
+import { reviewVisit, ruleCheck, noteTimes, redactForModel } from '../lib/review.mjs';
 import { receiptHash } from '../lib/chain.mjs';
 import { NOTES, visitAt } from './review-fixtures.mjs';
 
@@ -66,4 +66,21 @@ test('every fixture note the e2e runs post gets the expected rules decision', as
   for (const [k, want] of Object.entries({ normal: 'pay', normal2: 'pay', normal3: 'pay', anomalous: 'hold', fall: 'hold', injection: 'hold', cashSideDeal: 'pay' })) {
     assert.equal((await run(NOTES[k])).decision, want, k);
   }
+});
+
+test('privacy: identifiers are removed from the copy of the note sent to the model; times, amounts and the visit stay', () => {
+  const n = 'Arrived 11:02, left 12:35. Her RRN 450312-2345678 is on the fridge; call her son on 010-1234-5678 or +82 10 9876 5432, '
+    + 'home 051-123-4567, mail son.kim@example.com, card 4111 1111 1111 1111. Paid 45,000 won? No, through the agency. 25-minute walk.';
+  const r = redactForModel(n);
+  for (const s of ['450312', '2345678', '1234-5678', '9876', '051-123', 'example.com', '4111']) assert.ok(!r.includes(s), s + ' left in: ' + r);
+  for (const s of ['11:02', '12:35', '45,000 won', '25-minute walk']) assert.ok(r.includes(s), s + ' lost: ' + r);
+  assert.equal(redactForModel(NOTES.normal), NOTES.normal);
+});
+test('privacy, end to end: the model request carries no phone number; the rules still read the full note', async () => {
+  let sent = '';
+  const spy = async (url, o) => { sent = o.body; return stub({ decision: 'pay', reasons: [] })(); };
+  const note = NOTES.normal + ' Her daughter Mina: 010-2222-3333.';
+  const d = await run(note, { env: ENV_M, fetchImpl: spy });
+  assert.ok(sent.length > 0 && !sent.includes('2222-3333') && sent.includes('[removed]'), sent);
+  assert.equal(d.decision, 'pay'); assert.equal(d.source, 'model+rules');
 });
