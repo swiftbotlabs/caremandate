@@ -74,7 +74,8 @@ A retry of a flow HSP already had first asks HSP about that flow: if it settled 
 HSP's QA environment is open to hackathon teams by IP allowlist. Its live `get_chain_config` (read 25 Nov 2026) offers sepolia, hashkey-testnet,
 bsc-testnet, base-sepolia and arbitrum-sepolia; on `hashkey-testnet` (chain 133) the EIP-3009 token is USDC `0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6`
 (`app/test/fixtures/live_chain_config_20261125.json`). `HSP_NETWORK=hashkey-testnet` settles on HSK Chain itself; that USDC has no public
-faucet, so the payer must be funded with it first. `CM_FORK_HSKTESTNET=1 bash app/test/e2e-offline-qa.sh` runs the whole flow on a local fork of
+faucet (the HashKey team sent us some), so the payer must be funded with it first. On 2 Dec 2026 the full testnet run did exactly that:
+4 of 4 HSP payments settled on HSK Chain testnet, recorded and acknowledged there (`evidence/testnet-20261202T1521Z/`, PAYMENTS.md rows 23-26). `CM_FORK_HSKTESTNET=1 bash app/test/e2e-offline-qa.sh` runs the whole flow on a local fork of
 HSK testnet and settles through the real HSK-testnet USDC contract (`evidence/offline-ok-hskfork-20261126T042925Z/`). Otherwise payments settle in Circle test USDC on Ethereum Sepolia. Every payment is reported
 under the team name `Swift Bot Labs (CareMandate)`.
 
@@ -83,7 +84,7 @@ under the team name `Swift Bot Labs (CareMandate)`.
 |---|---|---|
 | CareMandate contract | **Real**, on HSK Chain testnet (run) and HSK Chain **mainnet** (`0x1173…11c3`, source verified) | tx links on the record page |
 | Mum's Yes/No | **Real** EIP-712 signature from the tablet page's own key, checked on chain (`confirmBySig`) | `confirmTx` per visit |
-| HSP payments | **Real** HSP QA orders and settlements, paid in Circle **test** USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + Sepolia tx per visit; all 22 of 22 in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
+| HSP payments | **Real** HSP QA orders and settlements, paid in **test** USDC: since 2 Dec on **HSK Chain testnet itself** (HSP's own USDC there), earlier in Circle test USDC on Ethereum Sepolia, the organisers' official HSP payment-test route ("Use Circle's official USDC on Ethereum Sepolia Testnet", HashKey hackathon group, 1 Dec 2026); no real-money value | HSP flow id + settlement tx per visit; all 26 of 26 (4 on HSK Chain, 22 on Sepolia) in [PAYMENTS.md](PAYMENTS.md), rebuilt from the payer's full on-chain history by `app/payments-ledger.py` |
 | Agency's receipt check | **Real**: its agent reads the settlement transfer itself, then `ackPaid` on chain | `ackTx` per visit |
 | Mina's note review | **Real**: rules always; a hosted model (`openai/gpt-oss-20b`, free tier) can add a hold, never lift one | `review` lines in `server.log` |
 | People and visits | **Simulated**: Mina, Mum, Ji-woo and the agency are test personas; the visits are scripted by `app/test/e2e-testnet.sh` | the script |
